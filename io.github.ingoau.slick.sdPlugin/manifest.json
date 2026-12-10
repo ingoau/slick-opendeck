@@ -3,10 +3,10 @@
   "Name": "Slick",
   "Description": "Slack huddle controls (mic, push-to-talk, camera, leave), Do Not Disturb, status and unread keys, through the Slick desktop client's Slick MCP server.",
   "Author": "ingoau",
-  "Version": "0.1.1",
+  "Version": "0.1.2",
   "Icon": "icons/plugin",
   "Category": "Slick",
-  "CategoryIcon": "icons/plugin",
+  "CategoryIcon": "icons/category",
   "CodePath": "plugin.js",
   "PropertyInspectorPath": "pi/index.html",
   "OS": [

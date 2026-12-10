@@ -9,7 +9,7 @@
 const { SlickMcp } = require("./mcp.js");
 const { COLORS, renderKey, toDataUri } = require("./icons.js");
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
 const PREFIX = "io.github.ingoau.slick.";
 const DEFAULT_URL = "http://127.0.0.1:38465/mcp";
 // Present in Slack's main window only while you're in a huddle (the mini huddle bar).
@@ -81,9 +81,9 @@ const HUDDLE_KINDS = new Set(["mic", "ptt", "camera", "leave"]);
 // ---- Rendering --------------------------------------------------------------
 
 function connectionKey() {
-	if (state.conn === "setup") return { bg: COLORS.warn, icon: "message", label: "Set token" };
-	if (state.conn === "auth") return { bg: COLORS.muted, icon: "message", label: "Bad token" };
-	if (state.conn === "offline") return { bg: COLORS.off, icon: "message", label: "No Slick" };
+	if (state.conn === "setup") return { bg: COLORS.warn, icon: "slick", label: "Set token" };
+	if (state.conn === "auth") return { bg: COLORS.muted, icon: "slick", label: "Bad token" };
+	if (state.conn === "offline") return { bg: COLORS.off, icon: "slick", label: "No Slick" };
 	return null;
 }
 

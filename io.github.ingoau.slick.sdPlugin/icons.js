@@ -2,6 +2,11 @@
 
 "use strict";
 
+const SLICK_LOGO = require("./slick-logo.js");
+
+/** Filled icons drawn from their own viewBox rather than Lucide's 24×24 stroke grid. */
+const FILLED = { slick: SLICK_LOGO };
+
 const ICONS = {
 	mic: '<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
 	micOff:
@@ -46,7 +51,9 @@ function renderKey({ bg, icon, label = "", badge = null, fg = "#ffffff" }) {
 	let svg =
 		`<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">` +
 		`<rect width="144" height="144" rx="20" fill="${bg}"/>` +
-		`<g transform="translate(40 ${iconY}) scale(2.667)" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon] ?? ICONS.help}</g>`;
+		(FILLED[icon]
+			? `<svg x="40" y="${iconY}" width="64" height="64" viewBox="${FILLED[icon].viewBox}"><path fill="${fg}" d="${FILLED[icon].d}"/></svg>`
+			: `<g transform="translate(40 ${iconY}) scale(2.667)" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon] ?? ICONS.help}</g>`);
 	if (text) {
 		svg += `<text x="72" y="124" text-anchor="middle" font-family="-apple-system, system-ui, 'Segoe UI', sans-serif" font-weight="700" font-size="${size}" fill="${fg}">${escapeXml(text)}</text>`;
 	}
@@ -61,6 +68,9 @@ function renderKey({ bg, icon, label = "", badge = null, fg = "#ffffff" }) {
 
 /** A white line icon on transparent, for OpenDeck's action list. */
 function renderActionIcon(icon) {
+	if (FILLED[icon]) {
+		return `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="${FILLED[icon].viewBox}"><path fill="#ffffff" d="${FILLED[icon].d}"/></svg>`;
+	}
 	return (
 		`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
 		`${ICONS[icon]}</svg>`

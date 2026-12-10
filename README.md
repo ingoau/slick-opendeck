@@ -66,7 +66,8 @@ No dependencies: `plugin.js`, `mcp.js` and `icons.js` run on Node.js 22+ as they
 
 ## Credits
 
-- Icons: [Lucide](https://lucide.dev) (ISC licence).
+- Slick logo and app icon: from [Slick](https://github.com/3kh0/slick) (`assets/desktop.svg`, `assets/icon.png`).
+- Other icons: [Lucide](https://lucide.dev) (ISC licence).
 - The Slick MCP client and the huddle approach come from [slick-bitfrost](https://github.com/ingoau/slick-bitfrost), the Bitfocus Companion version.
 
 MIT licence.

@@ -31,5 +31,7 @@ for (const [name, { icon, key }] of Object.entries(actions)) {
 	write(`actions/${name}.svg`, renderActionIcon(icon));
 	write(`keys/${name}.svg`, renderKey(key));
 }
-write("plugin.svg", renderKey({ bg: COLORS.accent, icon: "message" }));
+// The plugin icon is Slick's own app icon (icons/plugin.png, plugin@2x.png); the category icon is
+// its logo in white, like OpenDeck's other category icons.
+write("category.svg", renderActionIcon("slick"));
 console.log(`Wrote icons to ${root}`);
