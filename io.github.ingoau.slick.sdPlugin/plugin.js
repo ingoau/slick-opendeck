@@ -9,7 +9,7 @@
 const { SlickMcp } = require("./mcp.js");
 const { COLORS, renderKey, toDataUri } = require("./icons.js");
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const PREFIX = "io.github.ingoau.slick.";
 const DEFAULT_URL = "http://127.0.0.1:38465/mcp";
 // Present in Slack's main window only while you're in a huddle (the mini huddle bar).
@@ -331,8 +331,11 @@ const refreshSoon = (name, ms = 300) => setTimeout(() => {
 let huddleQueue = Promise.resolve();
 const queueHuddle = (fn) => (huddleQueue = huddleQueue.then(fn, fn));
 
-const dispatch = (name, actionArgs) =>
-	call("slack_dispatch_action", actionArgs === undefined ? { name, store: "client" } : { name, args: actionArgs, store: "client" });
+// Slack runs mic and leave thunks in the workspace ("team") store: on the client store,
+// setSelfMicrophone throws reading isMicrophoneBlockedByBrowser. toggleVideo only works on the
+// client store.
+const dispatch = (name, actionArgs, store = "team") =>
+	call("slack_dispatch_action", actionArgs === undefined ? { name, store } : { name, args: actionArgs, store });
 
 async function setMic(enabled) {
 	await dispatch("setSelfMicrophone", { isMicrophoneEnabled: enabled, source: "KeyboardShortcut" });
@@ -341,7 +344,7 @@ async function setMic(enabled) {
 }
 
 async function setCamera(enabled) {
-	await dispatch("toggleVideo", { setVideoEnabled: enabled });
+	await dispatch("toggleVideo", { setVideoEnabled: enabled }, "client");
 	state.cam = enabled;
 	renderAll((k) => HUDDLE_KINDS.has(k));
 }

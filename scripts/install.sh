@@ -1,8 +1,7 @@
 #!/bin/sh
-# Links (default) or copies the plugin into OpenDeck's plugins folder.
-#   scripts/install.sh          symlink, for development: edits apply after restarting the plugin
-#   scripts/install.sh --copy   copy the files instead
-# Restart OpenDeck afterwards so it picks the plugin up.
+# Copies the plugin into OpenDeck's plugins folder. Re-run it after editing, then restart OpenDeck.
+# (A symlink doesn't work: OpenDeck refuses to serve the settings page and icons from outside its
+# plugins folder, so the key settings panel comes up empty.)
 set -eu
 
 PLUGIN=io.github.ingoau.slick.sdPlugin
@@ -22,11 +21,7 @@ esac
 
 mkdir -p "$DEST"
 rm -rf "${DEST:?}/$PLUGIN"
-if [ "${1:-}" = "--copy" ]; then
-	cp -R "$SRC" "$DEST/$PLUGIN"
-	echo "Copied to $DEST/$PLUGIN"
-else
-	ln -s "$SRC" "$DEST/$PLUGIN"
-	echo "Linked $DEST/$PLUGIN -> $SRC"
-fi
+cp -R "$SRC" "$DEST/$PLUGIN"
+rm -rf "$DEST/$PLUGIN/logs"
+echo "Copied to $DEST/$PLUGIN"
 echo "Restart OpenDeck to load it."

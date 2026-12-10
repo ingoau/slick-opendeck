@@ -2,6 +2,13 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<script>
+			// OpenDeck may call this before the page body has loaded; hold the arguments until it has.
+			window.connectOpenActionSocketData = new Promise((resolve) => {
+				window.connectOpenActionSocket = (...args) => resolve(args);
+				window.connectElgatoStreamDeckSocket = window.connectOpenActionSocket;
+			});
+		</script>
 		<style>
 			:root { color-scheme: dark; }
 			body { margin: 0; padding: 8px 4px; font: 12px/1.4 -apple-system, system-ui, "Segoe UI", sans-serif; color: #e5e5e5; background: transparent; }
@@ -87,8 +94,8 @@
 		</details>
 
 		<script>
-			window.connectOpenActionSocket = window.connectElgatoStreamDeckSocket = (port, uuid, registerEvent, info, actionInfo) => {
-				actionInfo = JSON.parse(actionInfo);
+			window.connectOpenActionSocketData.then(([port, uuid, registerEvent, info, actionInfo]) => {
+				actionInfo = typeof actionInfo === "string" ? JSON.parse(actionInfo) : actionInfo;
 				const kind = actionInfo.action.replace("io.github.ingoau.slick.", "");
 				const settings = actionInfo.payload?.settings ?? {};
 				const ws = new WebSocket("ws://127.0.0.1:" + port);
@@ -143,7 +150,7 @@
 					}
 					if (p.cmd === "status") showStatus(p.ok, p.message);
 				};
-			};
+			});
 		</script>
 	</body>
 </html>

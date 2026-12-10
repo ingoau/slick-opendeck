@@ -27,7 +27,7 @@ You need [Slick](https://github.com/3kh0/slick) with the **Slick MCP** plugin tu
 
 1. Get the plugin, either way:
    - From a release: download `io.github.ingoau.slick.streamDeckPlugin`, then in OpenDeck use **Plugins → Install from file**.
-   - From source: `scripts/install.sh` (symlinks this repo's plugin folder into OpenDeck's) and restart OpenDeck.
+   - From source: `scripts/install.sh` (copies the plugin folder into OpenDeck's) and restart OpenDeck. Don't symlink it instead: OpenDeck won't serve the settings page or icons from outside its plugins folder, so the key settings come up empty.
 2. Drag a **Slick** key onto your deck and open its settings.
 3. Under **Slick connection**, paste your Slick MCP token and press **Save & test**. To find the token: in Slick, open the **Slick MCP** tab, click **Copy JSON configuration**, and copy the value after `Bearer`.
 
@@ -36,7 +36,7 @@ You need [Slick](https://github.com/3kh0/slick) with the **Slick MCP** plugin tu
 ## How it works
 
 - **Reading state never writes.** Keys poll with read-only Slick MCP tools: `slack_read_ui` to see whether the huddle bar is showing, `slack_get_state` for `peers.self` (mic and camera), `dndV2` and `customStatus`, and `slack_get_unreads`. Each kind of state is only polled while a key that needs it is on screen.
-- **Presses call Slack's own actions**, looked up by name rather than by Slack's minified code:
+- **Presses call Slack's own actions**, looked up by name rather than by Slack's minified code. Mic and leave run in Slack's workspace store; the camera only works in its client store:
   - Mic: `setSelfMicrophone({ isMicrophoneEnabled, source })`. It's set explicitly whenever the current state is known, so the key and Slack can't drift apart.
   - Camera: `toggleVideo({ setVideoEnabled })`.
   - Leave: `leaveHuddle`.
@@ -53,11 +53,14 @@ You need [Slick](https://github.com/3kh0/slick) with the **Slick MCP** plugin tu
 ## Development
 
 ```sh
-node scripts/build-icons.js                      # re-render the static icons in icons/
-SLICK_MCP_TOKEN=… node test/harness.js           # fake OpenDeck: renders every key from live Slack state (read-only)
-SLICK_MCP_TOKEN=… node test/harness.js --press dnd   # also presses one key (this writes to Slack)
-scripts/package.sh                               # build dist/io.github.ingoau.slick.streamDeckPlugin
+node scripts/build-icons.js              # re-render the static icons in icons/
+SLICK_MCP_TOKEN=… node test/harness.js   # fake OpenDeck: renders every key from live Slack state (read-only)
+SLICK_MCP_TOKEN=… node test/e2e.js       # presses every key against your real Slack and checks the result
+scripts/install.sh                       # copy into OpenDeck (then restart OpenDeck)
+scripts/package.sh                       # build dist/io.github.ingoau.slick.streamDeckPlugin
 ```
+
+`test/e2e.js` changes your Slack while it runs. It mutes and unmutes you, turns the camera off and on, sets and clears DND and a status, and switches channels, then puts it all back. Run it from inside a huddle to cover the huddle keys. It only leaves the huddle if you pass `--really-leave`. A run uses about 30 Slick MCP receipts.
 
 No dependencies: `plugin.js`, `mcp.js` and `icons.js` run on Node.js 22+ as they are.
 
