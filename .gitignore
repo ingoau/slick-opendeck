@@ -1,0 +1,6 @@
+node_modules/
+dist/
+test/out/
+*.log
+io.github.ingoau.slick.sdPlugin/logs/
+.DS_Store

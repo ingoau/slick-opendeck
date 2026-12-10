@@ -1,0 +1,112 @@
+{
+  "UUID": "io.github.ingoau.slick",
+  "Name": "Slick",
+  "Description": "Slack huddle controls (mic, push-to-talk, camera, leave), Do Not Disturb, status and unread keys, through the Slick desktop client's Slick MCP server.",
+  "Author": "ingoau",
+  "Version": "0.1.0",
+  "Icon": "icons/plugin",
+  "Category": "Slick",
+  "CategoryIcon": "icons/plugin",
+  "CodePath": "plugin.js",
+  "PropertyInspectorPath": "pi/index.html",
+  "OS": [
+    { "Platform": "mac", "MinimumVersion": "10.15" },
+    { "Platform": "windows", "MinimumVersion": "10" },
+    { "Platform": "linux" }
+  ],
+  "Nodejs": { "Version": "22" },
+  "Software": { "MinimumVersion": "6.0" },
+  "SDKVersion": 2,
+  "Actions": [
+    {
+      "UUID": "io.github.ingoau.slick.mic",
+      "Name": "Huddle mic",
+      "Icon": "icons/actions/mic",
+      "Tooltip": "Mute, unmute or toggle your huddle mic. Shows live or muted.",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/mic" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.ptt",
+      "Name": "Push to talk",
+      "Icon": "icons/actions/ptt",
+      "Tooltip": "Hold to unmute (or hold to mute) in a huddle",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/ptt" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.camera",
+      "Name": "Huddle camera",
+      "Icon": "icons/actions/camera",
+      "Tooltip": "Turn your huddle camera on or off",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/camera" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.leave",
+      "Name": "Leave huddle",
+      "Icon": "icons/actions/leave",
+      "Tooltip": "Hold to leave the current huddle",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/leave" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.dnd",
+      "Name": "Do Not Disturb",
+      "Icon": "icons/actions/dnd",
+      "Tooltip": "Pause notifications for a set time, or resume them. Shows the time left.",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/dnd" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.status",
+      "Name": "Status preset",
+      "Icon": "icons/actions/status",
+      "Tooltip": "Set a Slack status; press again to clear it",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/status" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.mentions",
+      "Name": "Mentions",
+      "Icon": "icons/actions/mentions",
+      "Tooltip": "Shows unread mentions; press to open Activity",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/mentions" }]
+    },
+    {
+      "UUID": "io.github.ingoau.slick.channel",
+      "Name": "Open channel or DM",
+      "Icon": "icons/actions/channel",
+      "Tooltip": "Jump to a channel or DM; shows unreads and mentions",
+      "Controllers": ["Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "icons/keys/channel" }]
+    }
+  ]
+}
