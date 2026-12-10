@@ -10,7 +10,7 @@ Not affiliated with Slack, Salesforce, Elgato or Slick.
 
 | Key | Press | Shows |
 |---|---|---|
-| **Huddle mic** | Toggle, mute or unmute (setting) | Green **LIVE**, red **MUTED**, grey **NO HUDDLE** |
+| **Huddle mic** | Toggle, mute or unmute (setting) | Green **UNMUTED**, red **MUTED**, grey **NO HUDDLE** |
 | **Push to talk** | Hold to unmute, or hold to mute (setting) | **TALKING** while held |
 | **Huddle camera** | Toggle, on or off (setting) | **CAM ON** / **CAM OFF** |
 | **Leave huddle** | Hold (600 ms by default) to leave | Red while you're in a huddle |

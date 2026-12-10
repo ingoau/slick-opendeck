@@ -9,7 +9,7 @@
 const { SlickMcp } = require("./mcp.js");
 const { COLORS, renderKey, toDataUri } = require("./icons.js");
 
-const VERSION = "0.1.2";
+const VERSION = "0.1.3";
 const PREFIX = "io.github.ingoau.slick.";
 const DEFAULT_URL = "http://127.0.0.1:38465/mcp";
 // Present in Slack's main window only while you're in a huddle (the mini huddle bar).
@@ -100,14 +100,14 @@ function keyFor(context) {
 		case "mic":
 			if (state.huddle === false) return { ...noHuddle, icon: "micOff" };
 			if (state.mic === null) return { bg: COLORS.off, icon: "mic", label: "Mic ?" };
-			return state.mic ? { bg: COLORS.live, icon: "mic", label: "Live" } : { bg: COLORS.muted, icon: "micOff", label: "Muted" };
+			return state.mic ? { bg: COLORS.live, icon: "mic", label: "Unmuted" } : { bg: COLORS.muted, icon: "micOff", label: "Muted" };
 		case "ptt": {
 			const toMute = s.mode === "mute";
 			if (state.huddle === false) return { ...noHuddle, icon: "hand" };
 			if (key.held) return toMute ? { bg: COLORS.muted, icon: "micOff", label: "Muted" } : { bg: COLORS.live, icon: "mic", label: "Talking" };
 			return toMute
 				? { bg: COLORS.idle, icon: "hand", label: state.mic === false ? "Muted" : "Hold: mute" }
-				: { bg: COLORS.idle, icon: "hand", label: state.mic ? "Live" : "Hold: talk" };
+				: { bg: COLORS.idle, icon: "hand", label: state.mic ? "Unmuted" : "Hold: talk" };
 		}
 		case "camera":
 			if (state.huddle === false) return { ...noHuddle, icon: "videoOff" };

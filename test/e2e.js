@@ -119,10 +119,10 @@ const skip = (name, why) => {
 			const start = (await self()).isMicrophoneEnabled;
 			await deck.press("mic");
 			await until(`mic ${!start}`, micIs(!start));
-			await deck.waitForLabel("mic", start ? /MUTED/ : /LIVE/);
+			await deck.waitForLabel("mic", start ? /^MUTED$/ : /^UNMUTED$/);
 			await deck.press("mic");
 			await until(`mic ${start}`, micIs(start));
-			await deck.waitForLabel("mic", start ? /LIVE/ : /MUTED/);
+			await deck.waitForLabel("mic", start ? /^UNMUTED$/ : /^MUTED$/);
 		});
 
 		await test("mic mute/unmute", async () => {
